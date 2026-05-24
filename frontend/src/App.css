@@ -1,0 +1,86 @@
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #0f172a;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 24px;
+}
+
+h1 {
+  color: white;
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+p {
+  text-align: center;
+  color: #cbd5e1;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 8px 8px 8px 0;
+  background: #14b8a6;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0f766e;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  margin-top: 24px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #0f172a;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 12px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  margin: 12px 0;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: 2px solid #14b8a6;
+}
+
+.message {
+  margin-top: 24px;
+  padding: 18px;
+  background: #dcfce7;
+  color: #166534;
+  border-left: 6px solid #22c55e;
+  border-radius: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+strong {
+  color: white;
+}
