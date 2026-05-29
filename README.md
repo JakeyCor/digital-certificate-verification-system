@@ -31,14 +31,6 @@ Install root dependencies:
 npm install
 ```
 
-Deploy the contracts to Sepolia:
-
-```bash
-npx hardhat run scripts/deploy.js --network sepolia
-```
-
-Copy the deployed contract addresses into `frontend/src/App.jsx`.
-
 Start the frontend:
 
 ```bash
@@ -46,4 +38,10 @@ cd frontend
 npm run dev
 ```
 
-Open the local URL shown in your terminal, connect MetaMask to the Sepolia network, and you are ready to issue and verify certificates.
+Open the local URL shown in your terminal. Connect MetaMask to the Sepolia network, then:
+
+1. Click Connect MetaMask and approve the connection
+2. Use the Issue Certificate section to create a new certificate by entering a student name, course name and certificate hash
+3. Use the Verify Certificate section to check a certificate is valid by entering its ID and hash
+4. Use the Access Control section to grant or revoke viewer access to a certificate
+5. Use the Certificate Revocation section to revoke a certificate or check its revocation status
