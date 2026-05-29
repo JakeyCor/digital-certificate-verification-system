@@ -70,15 +70,66 @@ input:focus {
   outline: 2px solid #14b8a6;
 }
 
-.message {
-  margin-top: 24px;
-  padding: 18px;
+/* ── Fixed toast overlay ── */
+.message-overlay {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+  max-width: 520px;
+  width: max-content;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.message-overlay--success {
   background: #dcfce7;
   color: #166534;
   border-left: 6px solid #22c55e;
-  border-radius: 12px;
+}
+
+.message-overlay--error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 6px solid #ef4444;
+}
+
+.message-overlay--info {
+  background: #dbeafe;
+  color: #1e3a5f;
+  border-left: 6px solid #3b82f6;
+}
+
+.message-overlay__close {
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0 4px;
+  margin: 0;
+  font-size: 16px;
   font-weight: 700;
-  text-align: center;
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0.6;
+  border-radius: 4px;
+}
+
+.message-overlay__close:hover {
+  background: rgba(0,0,0,0.08);
+  opacity: 1;
 }
 
 strong {

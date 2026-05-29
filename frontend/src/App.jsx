@@ -34,6 +34,7 @@ function App() {
   const [accessId, setAccessId] = useState("");
   const [revokeId, setRevokeId] = useState("");
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("info"); // "success" | "error" | "info"
 
   async function getSigner() {
     if (!window.ethereum) {
@@ -52,7 +53,7 @@ function App() {
 
     const address = await signer.getAddress();
     setAccount(address);
-    setMessage("Wallet connected");
+    setMessage("Wallet connected"); setMessageType("info");
   }
 
   async function issueCertificate() {
@@ -60,17 +61,17 @@ function App() {
       const signer = await getSigner();
       const registry = new ethers.Contract(registryAddress, registryAbi, signer);
 
-      setMessage("Issuing certificate... confirm in MetaMask");
+      setMessage("Issuing certificate... confirm in MetaMask"); setMessageType("info");
 
       const tx = await registry.issueCertificate(studentName, courseName, certificateHash);
       await tx.wait();
 
       const count = await registry.certificateCount();
 
-      setMessage(`Certificate issued successfully. Certificate ID: ${count.toString()}`);
+      setMessage(`Certificate issued successfully. Certificate ID: ${count.toString()}`); setMessageType("success");
     } catch (error) {
       console.error(error);
-      setMessage("Error issuing certificate");
+      setMessage("Error issuing certificate"); setMessageType("error");
     }
   }
 
@@ -81,10 +82,10 @@ function App() {
 
       const result = await registry.verifyCertificate(verifyId, verifyHash);
 
-      setMessage(result ? "Certificate is VALID" : "Certificate is INVALID");
+      setMessage(result ? "Certificate is VALID" : "Certificate is INVALID"); setMessageType(result ? "success" : "error");
     } catch (error) {
       console.error(error);
-      setMessage("Error verifying certificate");
+      setMessage("Error verifying certificate"); setMessageType("error");
     }
   }
 
@@ -93,15 +94,15 @@ function App() {
       const signer = await getSigner();
       const access = new ethers.Contract(accessAddress, accessAbi, signer);
 
-      setMessage("Granting access... confirm in MetaMask");
+      setMessage("Granting access... confirm in MetaMask"); setMessageType("info");
 
       const tx = await access.grantAccess(accessId, viewerAddress);
       await tx.wait();
 
-      setMessage("Access granted successfully");
+      setMessage("Access granted successfully"); setMessageType("success");
     } catch (error) {
       console.error(error);
-      setMessage("Error granting access");
+      setMessage("Error granting access"); setMessageType("error");
     }
   }
 
@@ -110,15 +111,15 @@ function App() {
       const signer = await getSigner();
       const access = new ethers.Contract(accessAddress, accessAbi, signer);
 
-      setMessage("Revoking access... confirm in MetaMask");
+      setMessage("Revoking access... confirm in MetaMask"); setMessageType("info");
 
       const tx = await access.revokeAccess(accessId, viewerAddress);
       await tx.wait();
 
-      setMessage("Access revoked successfully");
+      setMessage("Access revoked successfully"); setMessageType("success");
     } catch (error) {
       console.error(error);
-      setMessage("Error revoking access");
+      setMessage("Error revoking access"); setMessageType("error");
     }
   }
 
@@ -127,15 +128,15 @@ function App() {
       const signer = await getSigner();
       const revocation = new ethers.Contract(revocationAddress, revocationAbi, signer);
 
-      setMessage("Revoking certificate... confirm in MetaMask");
+      setMessage("Revoking certificate... confirm in MetaMask"); setMessageType("info");
 
       const tx = await revocation.revokeCertificate(revokeId);
       await tx.wait();
 
-      setMessage("Certificate revoked successfully");
+      setMessage("Certificate revoked successfully"); setMessageType("success");
     } catch (error) {
       console.error(error);
-      setMessage("Error revoking certificate");
+      setMessage("Error revoking certificate"); setMessageType("error");
     }
   }
 
@@ -146,10 +147,10 @@ function App() {
 
       const result = await revocation.isRevoked(revokeId);
 
-      setMessage(result ? "Certificate is REVOKED" : "Certificate is NOT revoked");
+      setMessage(result ? "Certificate is REVOKED" : "Certificate is NOT revoked"); setMessageType(result ? "error" : "success");
     } catch (error) {
       console.error(error);
-      setMessage("Error checking revocation");
+      setMessage("Error checking revocation"); setMessageType("error");
     }
   }
 
@@ -192,7 +193,12 @@ function App() {
         <button onClick={checkRevoked}>Check Revoked Status</button>
       </div>
 
-      {message && <div className="message">{message}</div>}
+      {message && (
+        <div className={`message-overlay message-overlay--${messageType}`}>
+          <span>{message}</span>
+          <button className="message-overlay__close" onClick={() => setMessage("")}>✕</button>
+        </div>
+      )}
     </div>
   );
 }
